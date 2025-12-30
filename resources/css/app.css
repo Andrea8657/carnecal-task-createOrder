@@ -1,0 +1,19 @@
+/* resources/css/app.css */
+
+/* Importar Tailwind */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Tus variables globales */
+:root {
+    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif,
+                 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+}
+
+/* Si quieres extender estilos base de Tailwind */
+@layer base {
+    body {
+        font-family: var(--font-sans);
+    }
+}

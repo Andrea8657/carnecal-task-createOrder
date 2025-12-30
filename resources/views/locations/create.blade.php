@@ -1,0 +1,42 @@
+@extends('layouts.dashboard')
+
+@section('content')
+<div class="max-w-3xl mx-auto">
+    <h1 class="text-2xl font-bold mb-6">➕ Nueva Ubicación</h1>
+
+    <!-- Mensajes de validación -->
+    @if ($errors->any())
+        <div class="bg-red-100 text-red-800 p-4 rounded mb-4">
+            <ul class="list-disc list-inside text-sm">
+                @foreach ($errors->all() as $error)
+                    <li>{{ $error }}</li>
+                @endforeach
+            </ul>
+        </div>
+    @endif
+
+    <form action="{{ route('locations.store') }}" method="POST" class="bg-white p-6 rounded shadow space-y-6">
+        @csrf
+
+        <!-- Nombre -->
+        <div>
+            <label class="block text-sm font-medium text-gray-700 mb-1">Nombre *</label>
+            <input type="text" name="name" value="{{ old('name') }}"
+                   class="w-full border-gray-300 rounded-lg shadow-sm focus:border-red-500 focus:ring-red-500"
+                   required>
+        </div>
+
+        <!-- Botones -->
+        <div class="flex flex-col sm:flex-row sm:justify-end sm:space-x-4 space-y-2 sm:space-y-0">
+            <a href="{{ route('locations.index') }}"
+               class="px-4 py-2 bg-gray-200 rounded hover:bg-gray-300 text-center">
+               ← Volver
+            </a>
+            <button type="submit"
+                    class="px-4 py-2 bg-red-600 text-white rounded hover:bg-red-700">
+                Guardar
+            </button>
+        </div>
+    </form>
+</div>
+@endsection
